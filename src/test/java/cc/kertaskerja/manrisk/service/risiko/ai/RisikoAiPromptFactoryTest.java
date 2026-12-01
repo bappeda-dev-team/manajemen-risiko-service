@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -93,6 +94,30 @@ class RisikoAiPromptFactoryTest {
         assertEquals(count, prompt.schema().path("properties").path("proposals").path("minItems").asInt());
         assertEquals(count, prompt.schema().path("properties").path("proposals").path("maxItems").asInt());
         assertFalse(prompt.user().contains("{{"));
+    }
+
+    @Test
+    void communicationPromptRequiresBothInputsAndConstrainsOutput() {
+        ObjectMapper mapper = new ObjectMapper();
+        RisikoAiPromptFactory factory = factory(mapper);
+        ObjectNode context = mapper.createObjectNode().put("scope", "pemda").put("sasaran", "Layanan publik");
+        String type = "bentuk-pengkomunikasian";
+        Map<String, String> input = Map.of(
+              "pernyataan_risiko", "Sistem layanan terganggu",
+              "rencana_tindak_pengendalian", "Pemeliharaan sarana TI");
+        RisikoAiPromptFactory.Prompt prompt = factory.build(request(type, input), context);
+
+        assertProposalCount(factory, context, type, input, 4);
+        assertTrue(prompt.user().contains("Pemeliharaan sarana TI"));
+        assertTrue(prompt.user().contains("Sistem layanan terganggu"));
+        var item = prompt.schema().path("properties").path("proposals").path("items");
+        assertEquals("bentuk_pengkomunikasian", item.path("required").path(0).asText());
+        assertEquals(1500, item.path("properties").path("bentuk_pengkomunikasian").path("maxLength").asInt());
+        for (Map<String, String> incomplete : List.of(
+              Map.of("pernyataan_risiko", "Risiko"), Map.of("rencana_tindak_pengendalian", "RTP"))) {
+            assertEquals("AI_INPUT_REQUIRED", assertThrows(AiException.class,
+                  () -> factory.build(request(type, incomplete), context)).getCode());
+        }
     }
 
     private GenerateAiReqDTO request(String type, Map<String, String> input) {

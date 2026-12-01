@@ -98,4 +98,26 @@ class RisikoAiOutputValidatorTest {
               .path("proposals").path(0).path("realisasi_tindak_pengendalian").asText());
         assertThrows(AiException.class, () -> validator.normalize("pengendalian-yang-sudah-ada", duplicates));
     }
+
+    @Test
+    void validatesCommunicationProposalsAndAddsIds() {
+        var raw = objectMapper.createObjectNode();
+        var proposals = raw.putArray("proposals");
+        var first = proposals.addObject().put("bentuk_pengkomunikasian", "  Surat edaran  ");
+        proposals.addObject().put("bentuk_pengkomunikasian", "Rapat koordinasi");
+        proposals.addObject().put("bentuk_pengkomunikasian", "Dashboard layanan");
+        proposals.addObject().put("bentuk_pengkomunikasian", "Laporan pemeliharaan");
+
+        var normalized = validator.normalize("bentuk-pengkomunikasian", raw).path("proposals");
+        assertEquals(4, normalized.size());
+        assertEquals("Surat edaran", normalized.path(0).path("bentuk_pengkomunikasian").asText());
+        assertEquals(36, normalized.path(0).path("id").asText().length());
+
+        first.put("bentuk_pengkomunikasian", "rapat koordinasi");
+        assertThrows(AiException.class, () -> validator.normalize("bentuk-pengkomunikasian", raw));
+        first.put("bentuk_pengkomunikasian", "x".repeat(1501));
+        assertThrows(AiException.class, () -> validator.normalize("bentuk-pengkomunikasian", raw));
+        proposals.remove(0);
+        assertThrows(AiException.class, () -> validator.normalize("bentuk-pengkomunikasian", raw));
+    }
 }

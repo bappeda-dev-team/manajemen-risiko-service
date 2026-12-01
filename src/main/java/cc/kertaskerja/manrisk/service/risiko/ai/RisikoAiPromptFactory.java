@@ -138,6 +138,11 @@ public class RisikoAiPromptFactory {
                 addRequiredFields(schema, "pengendalian_yang_sudah_ada");
             }
 
+            case "bentuk-pengkomunikasian" -> {
+                addStringProperty(properties, "bentuk_pengkomunikasian");
+                addRequiredFields(schema, "bentuk_pengkomunikasian");
+            }
+
             case "realisasi-tindak-pengendalian" -> {
                 addStringProperty(properties, "realisasi_tindak_pengendalian");
                 addRequiredFields(schema, "realisasi_tindak_pengendalian");

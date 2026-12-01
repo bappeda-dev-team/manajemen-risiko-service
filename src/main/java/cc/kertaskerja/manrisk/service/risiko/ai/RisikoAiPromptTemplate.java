@@ -96,6 +96,13 @@ enum RisikoAiPromptTemplate {
             Set.of("pernyataan_risiko")
     ),
 
+    BENTUK_PENGKOMUNIKASIAN(
+            "bentuk-pengkomunikasian",
+            List.of("scope", "sasaran"),
+            List.of("pernyataan_risiko", "rencana_tindak_pengendalian"),
+            Set.of("pernyataan_risiko", "rencana_tindak_pengendalian")
+    ),
+
     REALISASI_TINDAK_PENGENDALIAN(
             "realisasi-tindak-pengendalian",
             List.of("scope"),

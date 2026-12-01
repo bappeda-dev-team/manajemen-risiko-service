@@ -20,7 +20,7 @@ class RisikoAiPromptRendererTest {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Test
-    void matchesGoldenPromptsForSevenTypesAndThreeScopes() {
+    void matchesGoldenPromptsForAllTypesAndThreeScopes() {
         RisikoAiPromptRenderer renderer = new RisikoAiPromptRenderer(objectMapper);
         RisikoAiPromptFactory factory = new RisikoAiPromptFactory(objectMapper, renderer);
         String systemGolden = resource("prompts/risiko/v1/golden/system.txt").strip();
@@ -122,7 +122,7 @@ class RisikoAiPromptRendererTest {
                   "sebab_permasalahan", "Sebab contoh");
             case DAMPAK -> Map.of("pernyataan_risiko", "Risiko contoh", "permasalahan", "Masalah contoh",
                   "sebab_permasalahan", "Sebab contoh", "skala_kemungkinan", "4", "skala_dampak", "3");
-            case METODE_PEMANTAUAN -> Map.of("pernyataan_risiko", "Risiko contoh",
+            case METODE_PEMANTAUAN, BENTUK_PENGKOMUNIKASIAN -> Map.of("pernyataan_risiko", "Risiko contoh",
                   "rencana_tindak_pengendalian", "RTP contoh");
             case PENGENDALIAN_YANG_SUDAH_ADA -> Map.of("pernyataan_risiko", "Risiko contoh");
             case REALISASI_TINDAK_PENGENDALIAN -> Map.of("rencana_tindak_pengendalian", "RTP contoh");

@@ -4,10 +4,13 @@ import cc.kertaskerja.manrisk.common.BaseAuditable;
 import jakarta.persistence.*;
 import lombok.*;
 
+import org.hibernate.annotations.DynamicUpdate;
+
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 
 @Entity
+@DynamicUpdate
 @Table(name = "risiko_pemda")
 @Getter
 @Setter
@@ -49,6 +52,9 @@ public class RisikoPemda extends BaseAuditable {
 
     @Column(name = "rencana_tindak_pengendalian", nullable = false, columnDefinition = "TEXT")
     private String rencanaTindakPengendalian;
+
+    @Column(name = "bentuk_pengkomunikasian", columnDefinition = "TEXT")
+    private String bentukPengkomunikasian;
 
     @Column(name = "metode_pemantauan")
     private String metodePemantauan;

@@ -33,6 +33,7 @@ public class RisikoPemdaResDTO {
     @JsonProperty("skala_dampak") private Integer skalaDampak;
     @JsonProperty("pihak_terkena_risiko") private String pihakTerkenaRisiko;
     @JsonProperty("rencana_tindak_pengendalian") private String rencanaTindakPengendalian;
+    @JsonProperty("bentuk_pengkomunikasian") private String bentukPengkomunikasian;
     @JsonProperty("metode_pemantauan") private String metodePemantauan;
     @JsonProperty("penanggungjawab_pemantauan") private String penanggungjawabPemantauan;
     @JsonProperty("keterangan") private String keterangan;
@@ -93,6 +94,7 @@ public class RisikoPemdaResDTO {
         @JsonProperty("skala_dampak") private Integer skalaDampak;
         @JsonProperty("pihak_terkena_risiko") private String pihakTerkenaRisiko;
         @JsonProperty("rencana_tindak_pengendalian") private String rencanaTindakPengendalian;
+        @JsonProperty("bentuk_pengkomunikasian") private String bentukPengkomunikasian;
         @JsonProperty("metode_pemantauan") private String metodePemantauan;
         @JsonProperty("penanggungjawab_pemantauan") private String penanggungjawabPemantauan;
         @JsonProperty("keterangan") private String keterangan;

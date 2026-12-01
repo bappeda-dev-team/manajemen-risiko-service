@@ -164,6 +164,9 @@ public class RisikoOperasionalService {
                   .createdAt(risiko.getCreatedAt())
                   .updatedAt(risiko.getUpdatedAt());
         }
+        if ("pengendalian".equals(type)) {
+            builder.bentukPengkomunikasian(risiko.getBentukPengkomunikasian());
+        }
         return builder.build();
     }
 
@@ -183,6 +186,7 @@ public class RisikoOperasionalService {
               .skalaDampak(risiko.getSkalaDampak())
               .pihakTerkenaRisiko(risiko.getPihakTerkenaRisiko())
               .rencanaTindakPengendalian(risiko.getRencanaTindakPengendalian())
+              .bentukPengkomunikasian(risiko.getBentukPengkomunikasian())
               .metodePemantauan(risiko.getMetodePemantauan())
               .penanggungjawabPemantauan(risiko.getPenanggungjawabPemantauan())
               .keterangan(risiko.getKeterangan())
@@ -221,6 +225,9 @@ public class RisikoOperasionalService {
         risiko.setSkalaDampak(request.getSkalaDampak());
         risiko.setPihakTerkenaRisiko(normalized(request.getPihakTerkenaRisiko()));
         risiko.setRencanaTindakPengendalian(normalized(request.getRencanaTindakPengendalian()));
+        if (request.isBentukPengkomunikasianDikirim()) {
+            risiko.setBentukPengkomunikasian(BentukPengkomunikasian.normalize(request.getBentukPengkomunikasian()));
+        }
         risiko.setMetodePemantauan(normalized(request.getMetodePemantauan()));
         risiko.setPenanggungjawabPemantauan(normalized(request.getPenanggungjawabPemantauan()));
         risiko.setKeterangan(normalized(request.getKeterangan()));

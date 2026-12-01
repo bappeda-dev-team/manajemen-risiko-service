@@ -30,6 +30,8 @@ public class RisikoAiOutputValidator {
             case "rtp" -> proposals(raw, PROPOSAL_COUNT, "rencana_tindak_pengendalian", this::rtp);
             case "metode-pemantauan" -> proposals(raw, PROPOSAL_COUNT, "aktivitas_pemantauan", this::metode);
             case "pengendalian-yang-sudah-ada" -> proposals(raw, PROPOSAL_COUNT, "pengendalian_yang_sudah_ada", this::pengendalianYangSudahAda);
+            case "bentuk-pengkomunikasian" -> proposals(raw, PROPOSAL_COUNT, "bentuk_pengkomunikasian",
+                  candidate -> single(candidate, "bentuk_pengkomunikasian"));
             case "realisasi-tindak-pengendalian" -> proposals(raw, PROPOSAL_COUNT, "realisasi_tindak_pengendalian", this::realisasiTindakPengendalian);
             default -> throw new AiException(400, "AI_TYPE_INVALID", "Tipe generate AI tidak dikenali.");
         };

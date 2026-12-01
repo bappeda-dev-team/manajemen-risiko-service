@@ -13,10 +13,13 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import org.hibernate.annotations.DynamicUpdate;
+
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 
 @Entity
+@DynamicUpdate
 @Table(name = "risiko_operasional")
 @Getter
 @Setter
@@ -64,6 +67,9 @@ public class RisikoOperasional extends BaseAuditable {
 
     @Column(name = "rencana_tindak_pengendalian", nullable = false, columnDefinition = "TEXT")
     private String rencanaTindakPengendalian;
+
+    @Column(name = "bentuk_pengkomunikasian", columnDefinition = "TEXT")
+    private String bentukPengkomunikasian;
 
     @Column(name = "metode_pemantauan", columnDefinition = "TEXT")
     private String metodePemantauan;

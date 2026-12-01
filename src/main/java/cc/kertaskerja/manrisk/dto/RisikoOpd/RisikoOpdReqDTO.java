@@ -1,8 +1,13 @@
 package cc.kertaskerja.manrisk.dto.RisikoOpd;
 
 import cc.kertaskerja.manrisk.common.validation.CommaSeparatedList;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -17,7 +22,7 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDate;
 
 @Data
-@NoArgsConstructor
+@NoArgsConstructor(onConstructor_ = @JsonCreator)
 @AllArgsConstructor
 @Builder
 @JsonIgnoreProperties(ignoreUnknown = false)
@@ -62,6 +67,14 @@ public class RisikoOpdReqDTO {
     @JsonProperty("rencana_tindak_pengendalian")
     @NotBlank @Size(max = 2000)
     private String rencanaTindakPengendalian;
+
+    @JsonProperty("bentuk_pengkomunikasian")
+    @Schema(implementation = String.class, maxLength = 1500,
+          description = "Opsional. Saat edit, properti absen mempertahankan isi; null atau kosong menghapus isi.")
+    private Object bentukPengkomunikasian;
+
+    @JsonIgnore
+    private boolean bentukPengkomunikasianDikirim;
 
     @JsonProperty("metode_pemantauan")
     @Size(max = 2000)
@@ -115,4 +128,10 @@ public class RisikoOpdReqDTO {
     @JsonProperty("revisi_dari")
     @Size(max = 255)
     private String revisiDari;
+
+    @JsonSetter(value = "bentuk_pengkomunikasian", nulls = Nulls.SET)
+    public void setBentukPengkomunikasian(Object value) {
+        this.bentukPengkomunikasian = value;
+        this.bentukPengkomunikasianDikirim = true;
+    }
 }

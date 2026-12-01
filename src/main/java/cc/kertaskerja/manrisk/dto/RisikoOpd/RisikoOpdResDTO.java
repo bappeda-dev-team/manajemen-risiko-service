@@ -69,6 +69,9 @@ public class RisikoOpdResDTO {
     @JsonProperty("rencana_tindak_pengendalian")
     private String rencanaTindakPengendalian;
 
+    @JsonProperty("bentuk_pengkomunikasian")
+    private String bentukPengkomunikasian;
+
     @JsonProperty("metode_pemantauan")
     private String metodePemantauan;
 
@@ -202,6 +205,9 @@ public class RisikoOpdResDTO {
 
         @JsonProperty("rencana_tindak_pengendalian")
         private String rencanaTindakPengendalian;
+
+        @JsonProperty("bentuk_pengkomunikasian")
+        private String bentukPengkomunikasian;
 
         @JsonProperty("metode_pemantauan")
         private String metodePemantauan;

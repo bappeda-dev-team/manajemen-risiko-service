@@ -5,6 +5,7 @@ import cc.kertaskerja.manrisk.dto.RisikoPemda.RisikoPemdaResDTO;
 import cc.kertaskerja.manrisk.entity.RisikoPemda;
 import cc.kertaskerja.manrisk.exception.RiskException;
 import cc.kertaskerja.manrisk.repository.RisikoPemdaRepository;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -172,6 +173,37 @@ class RisikoPemdaServiceTest {
         assertEquals(409, error.getStatus());
         assertEquals("RISK_REFERENCE_IMMUTABLE", error.getCode());
         verify(repository, never()).save(any());
+    }
+
+    @Test
+    void updatesCommunicationAndDistinguishesOmittedAndExplicitNull() throws Exception {
+        RisikoPemda existing = risiko(2L, "RSK-PEM-0002");
+        when(repository.findById(2L)).thenReturn(Optional.of(existing));
+        when(repository.save(existing)).thenReturn(existing);
+        when(repository.findByKodeSasaranPemdaOrderByIdAsc(KODE_SASARAN)).thenReturn(List.of(existing));
+        when(repository.findByKodeRisiko("RSK-PEM-0002")).thenReturn(Optional.of(existing));
+        ObjectMapper mapper = new ObjectMapper();
+        String payload = """
+              {"tahun":2026,"kode_sasaran_pemda":"SAS-PEM-001","pernyataan_risiko":"Risiko","rencana_tindak_pengendalian":"RTP"%s}
+              """;
+
+        RisikoPemdaReqDTO edit = mapper.readValue(
+              payload.formatted(",\"bentuk_pengkomunikasian\":\"  Rapat koordinasi\\nNota dinas  \""),
+              RisikoPemdaReqDTO.class);
+        String stored = "Rapat koordinasi\nNota dinas";
+        assertEquals(stored, service.updateRisiko(2L, edit).getBentukPengkomunikasian());
+        assertEquals(stored, service.getRisikoByKodeRisiko("RSK-PEM-0002").getBentukPengkomunikasian());
+        assertEquals(stored, service.getRisikoByKodeSasaranPemda(KODE_SASARAN, "pengendalian")
+              .getRisiko().getFirst().getBentukPengkomunikasian());
+        assertNull(service.getRisikoByKodeSasaranPemda(KODE_SASARAN, "analisis")
+              .getRisiko().getFirst().getBentukPengkomunikasian());
+
+        // Spring Boot's Jackson 3 converter and the Jackson 2 mapper use the same request contract.
+        var jackson3 = new tools.jackson.databind.ObjectMapper();
+        assertEquals(stored, service.updateRisiko(2L, jackson3.readValue(payload.formatted(""),
+              RisikoPemdaReqDTO.class)).getBentukPengkomunikasian());
+        assertNull(service.updateRisiko(2L, jackson3.readValue(payload.formatted(",\"bentuk_pengkomunikasian\":null"),
+              RisikoPemdaReqDTO.class)).getBentukPengkomunikasian());
     }
 
     @Test
